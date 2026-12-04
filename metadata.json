@@ -1,0 +1,6 @@
+{
+  "name": "Mialala - BST Đông Phương Mỹ Nhân",
+  "description": "Bộ sưu tập đồ ngủ lụa tơ tằm và áo choàng gấm thiết kế Đông Phương Mỹ Nhân của Mialala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

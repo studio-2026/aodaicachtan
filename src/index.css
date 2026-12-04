@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #161413;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .nav-desktop-inline {
+    display: none;
+  }
+
+  .nav-mobile-dropdown {
+    display: flex;
+  }
+
+  .nav-mobile-dropdown-inline {
+    display: inline-flex;
+  }
+
+  @media (min-width: 800px) {
+    .nav-desktop-inline {
+      display: flex;
+    }
+
+    .nav-mobile-dropdown,
+    .nav-mobile-dropdown-inline {
+      display: none;
+    }
+  }
+
+  @media (min-width: 800px) and (max-width: 1199px) and (hover: none) and (pointer: coarse) {
+    .nav-desktop-inline {
+      display: none;
+    }
+
+    .nav-mobile-dropdown {
+      display: flex;
+    }
+
+    .nav-mobile-dropdown-inline {
+      display: inline-flex;
+    }
+  }
+
+  .page-transition-enter {
+    animation: pageReveal 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
